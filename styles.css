@@ -1,0 +1,181 @@
+
+/* ===== Biến: nơi DUY NHẤT khai báo màu, cỡ chữ, khoảng cách ===== */
+:root {
+  color-scheme: light;
+  --color-bg: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f9fafb;
+  --color-border: #d1d5db;
+  --color-text: #1f2160;
+  --color-heading: #1d4ed8;
+  --color-link: #2563eb;
+  --color-link-hover: #db2777;
+  --color-chip: #e0e7ff;
+  --color-on-accent: #ffffff;
+  --hero-stop-1: rgb(0, 0, 0);
+  --hero-stop-2: rgb(240, 151, 243);
+  --hero-stop-3: rgb(224, 7, 224);
+  --color-on-hero: #ffffff;
+  --color-on-hero-muted: rgba(255, 255, 255, 0.92);
+  --color-avatar-border: rgba(255, 255, 255, 0.7);
+  --color-shadow-hover: rgba(29, 78, 216, 0.15);
+
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-h3: 1.125rem;
+  --fs-h2: 1.5rem;
+  --fs-h1: 2.25rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --content-width: 48rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #0f1020; --color-surface: #181a33; --color-surface-muted: #1f2240; --color-border: #343868;
+    --color-text: #e5e7f5; --color-heading: #93b4ff; --color-link: #7aa2ff; --color-link-hover: #f472b6;
+    --color-chip: #2a2e5c;
+    --hero-stop-2: rgb(139, 58, 150); --hero-stop-3: rgb(161, 0, 161);
+    --color-avatar-border: rgba(255, 255, 255, 0.6); --color-shadow-hover: rgba(0, 0, 0, 0.55);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0f1020; --color-surface: #181a33; --color-surface-muted: #1f2240; --color-border: #343868;
+  --color-text: #e5e7f5; --color-heading: #93b4ff; --color-link: #7aa2ff; --color-link-hover: #f472b6;
+  --color-chip: #2a2e5c;
+  --hero-stop-2: rgb(139, 58, 150); --hero-stop-3: rgb(161, 0, 161);
+  --color-avatar-border: rgba(255, 255, 255, 0.6); --color-shadow-hover: rgba(0, 0, 0, 0.55);
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px)); height: 100%; }
+body { min-height: 100%; background: var(--color-bg); }
+:root { padding-bottom: env(safe-area-inset-bottom, 0px); }
+img, svg { display: block; max-width: 100%; }
+input, button, textarea { font: inherit; }
+ul { padding: 0; list-style: none; }
+
+/* ===== Typography ===== */
+body {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.2; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h1, h2, h3 { color: var(--color-heading); }
+h1 + *, h2 + *, h3 + * { margin-top: var(--space-3); }
+a { color: var(--color-link); }
+a:hover, a:focus-visible { color: var(--color-link-hover); }
+:focus-visible { outline: 3px solid var(--color-link-hover); outline-offset: 2px; border-radius: 4px; }
+
+/* ===== Header / nav ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.main-nav__list {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--space-1) var(--space-5);
+  max-width: var(--content-width); margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+}
+.main-nav__item--brand { margin-right: auto; }
+.main-nav__link { color: var(--color-text); font-weight: 600; text-decoration: none; }
+.main-nav__link--brand { color: var(--color-heading); font-weight: 700; }
+.main-nav__link:hover { color: var(--color-link-hover); }
+
+/* ===== Layout + card ===== */
+.site-main { display: grid; gap: var(--space-5); max-width: var(--content-width); margin: 0 auto; padding: var(--space-5) var(--space-4); }
+.card { padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+@media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px var(--color-shadow-hover); } }
+
+/* ===== Hero ===== */
+.site-main > .profile-intro {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) 1.25rem;
+  color: var(--color-on-hero); border: 0;
+  background: linear-gradient(135deg, var(--hero-stop-1) 0%, var(--hero-stop-2) 55%, var(--hero-stop-3) 100%);
+}
+.profile-intro__avatar { width: 6rem; height: 6rem; flex: none; border-radius: 50%; border: 3px solid var(--color-avatar-border); background: var(--color-surface-muted); }
+.profile-intro__name { color: var(--color-on-hero); }
+.profile-intro__role { font-weight: 600; }
+.profile-intro__role, .profile-intro__bio { color: var(--color-on-hero-muted); }
+.profile-intro__icon { margin-left: auto; align-self: flex-start; font-size: 2rem; line-height: 1; animation: gentle-bounce 1.6s ease-in-out infinite; }
+@keyframes gentle-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ===== Skills ===== */
+.skills__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.skills__item { padding: var(--space-1) var(--space-4); font-size: var(--fs-sm); font-weight: 600; color: var(--color-heading); background: var(--color-chip); border-radius: 999px; }
+
+/* ===== Projects ===== */
+.projects__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
+.project-card { padding: var(--space-4); background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.project-card__tag { font-size: var(--fs-sm); }
+
+/* ===== Contact ===== */
+.contact__email { overflow-wrap: anywhere; }
+.contact-form { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.contact-form__field { display: grid; gap: var(--space-1); }
+.contact-form__label { font-size: var(--fs-sm); font-weight: 600; }
+.contact-form__input, .contact-form__textarea {
+  width: 100%; padding: var(--space-3); color: var(--color-text);
+  background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+}
+.contact-form__textarea { resize: vertical; }
+.contact-form__submit {
+  justify-self: start; padding: var(--space-3) var(--space-5); font-weight: 600; cursor: pointer;
+  color: var(--color-on-accent); background: var(--color-link); border: 0; border-radius: var(--radius-md);
+  transition: background 0.2s ease;
+}
+.contact-form__submit:hover { background: var(--color-link-hover); }
+.contact-form__note { font-size: var(--fs-sm); min-height: 1.5em; }
+
+/* ===== Footer ===== */
+.site-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4);
+  max-width: var(--content-width); margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-6);
+  font-size: var(--fs-sm);
+}
+
+/* ===== Responsive: điện thoại < 600px ===== */
+@media (max-width: 37.5rem) {
+  :root { --fs-h1: 1.75rem; --fs-h2: 1.25rem; }
+  .site-main { padding: var(--space-4) var(--space-3); gap: var(--space-4); }
+  .card { padding: var(--space-4); }
+  .site-main > .profile-intro { flex-direction: column; align-items: flex-start; }
+  .profile-intro__icon { position: absolute; top: var(--space-4); right: var(--space-4); margin: 0; }
+  .site-main > .profile-intro { position: relative; }
+  .main-nav__list { gap: var(--space-1) var(--space-4); }
+  .contact-form__submit { justify-self: stretch; }
+}
+/* Máy tính bảng 600–900px */
+@media (min-width: 37.51rem) and (max-width: 56.25rem) {
+  :root { --fs-h1: 2rem; }
+}
+/* Máy tính > 900px */
+@media (min-width: 56.26rem) {
+  .site-main { padding-block: var(--space-6); }
+  .card { padding: var(--space-6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .profile-intro__icon { animation: none; }
+  .card, .contact-form__submit { transition: none; }
+  .card:hover { transform: none; }
+}
